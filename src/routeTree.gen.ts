@@ -9,36 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AppSportsRouteImport } from './routes/_app.sports'
-import { Route as AppInPlayRouteImport } from './routes/_app.in-play'
-import { Route as AppHomeRouteImport } from './routes/_app.home'
-import { Route as AppCasinoRouteImport } from './routes/_app.casino'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppAccountRouteImport } from './routes/_app.account'
+import { Route as AppCasinoRouteImport } from './routes/_app.casino'
+import { Route as AppHomeRouteImport } from './routes/_app.home'
+import { Route as AppInPlayRouteImport } from './routes/_app.in-play'
+import { Route as AppSportsRouteImport } from './routes/_app.sports'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppSportsRoute = AppSportsRouteImport.update({
-  id: '/sports',
-  path: '/sports',
-  getParentRoute: () => AppRoute,
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppInPlayRoute = AppInPlayRouteImport.update({
-  id: '/in-play',
-  path: '/in-play',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppHomeRoute = AppHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
+const AppAccountRoute = AppAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCasinoRoute = AppCasinoRouteImport.update({
@@ -46,9 +36,19 @@ const AppCasinoRoute = AppCasinoRouteImport.update({
   path: '/casino',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAccountRoute = AppAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const AppHomeRoute = AppHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInPlayRoute = AppInPlayRouteImport.update({
+  id: '/in-play',
+  path: '/in-play',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSportsRoute = AppSportsRouteImport.update({
+  id: '/sports',
+  path: '/sports',
   getParentRoute: () => AppRoute,
 } as any)
 
@@ -101,13 +101,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -115,25 +108,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/sports': {
-      id: '/_app/sports'
-      path: '/sports'
-      fullPath: '/sports'
-      preLoaderRoute: typeof AppSportsRouteImport
-      parentRoute: typeof AppRoute
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/in-play': {
-      id: '/_app/in-play'
-      path: '/in-play'
-      fullPath: '/in-play'
-      preLoaderRoute: typeof AppInPlayRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/home': {
-      id: '/_app/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof AppHomeRouteImport
+    '/_app/account': {
+      id: '/_app/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AppAccountRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/casino': {
@@ -143,11 +129,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCasinoRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/account': {
-      id: '/_app/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AppAccountRouteImport
+    '/_app/home': {
+      id: '/_app/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AppHomeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/in-play': {
+      id: '/_app/in-play'
+      path: '/in-play'
+      fullPath: '/in-play'
+      preLoaderRoute: typeof AppInPlayRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sports': {
+      id: '/_app/sports'
+      path: '/sports'
+      fullPath: '/sports'
+      preLoaderRoute: typeof AppSportsRouteImport
       parentRoute: typeof AppRoute
     }
   }
